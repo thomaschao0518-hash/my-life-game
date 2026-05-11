@@ -1,0 +1,77 @@
+  运行前提 "console.log( rocess.version)"
+                                                                                                                                                               
+你需要准备两个外部服务的账号和密钥：  e *
+                                                                                                                                                               
+┌───────────┬───────────────────┬──────────────────────────────┐                                                                                         or
+t │   服务    │       用途        │           获取地址           │
+  ├───────────┼───────────────────┼──────────────────────────────┤
+  │ Supabase  │ 数据库 + 用户认证 │ supabase.com（免费套餐够用） │
+  ├───────────┼───────────────────┼──────────────────────────────┤
+  │ Anthropic │ Claude AI 对话    │ console.anthropic.com        │
+  └───────────┴───────────────────┴──────────────────────────────┘
+
+  Node.js 已就绪（当前 v24）。
+
+  ---
+  第一步 — 创建 Supabase 项目
+
+  1. 登录 https://supabase.com → New Project
+  2. 项目创建完成后，进入 Settings → API，复制：
+    - Project URL（形如 https://xxxx.supabase.co）
+    - anon public key
+
+  ---
+  第二步 — 初始化数据库表
+
+  在 Supabase 控制台左侧菜单点 SQL Editor → New query，粘贴 supabase_schema.sql 的全部内容执行：
+
+  # 在 PowerShell 里直接读取文件内容，复制到 Supabase SQL Editor
+  Get-Content D:\Mylife4\supabase_schema.sql | Set-Clipboard
+
+  ---
+  第三步 — 配置环境变量
+
+  当前 .env 是占位值，需要改成真实值。在项目根目录创建 .env.local（覆盖优先级更高，不会被提交到 git）：
+
+  # 在项目目录下新建 .env.local
+  New-Item D:\Mylife4\.env.local -ItemType File
+
+  文件内容填入：
+
+  NEXT_PUBLIC_SUPABASE_URL=https://你的项目ID.supabase.co
+  NEXT_PUBLIC_SUPABASE_ANON_KEY=你的anon_key
+  ANTHROPIC_API_KEY=sk-ant-你的真实密钥
+  NEXT_PUBLIC_BASE_URL=http://localhost:3000
+
+  ---
+  第四步 — 安装依赖并启动
+
+  node_modules 目录已存在，直接启动：
+
+  cd D:\Mylife4
+  npm run dev
+
+  启动成功后终端会显示：
+
+  ▲ Next.js 14.x.x
+  - Local: http://localhost:3000
+
+  浏览器打开 http://localhost:3000 即可。
+
+  ---
+  快速验证流程（端到端测试）
+
+  1. http://localhost:3000/auth/register  →  注册账号
+  2. http://localhost:3000/create         →  创建 DNA 档案（填出生年份、兴趣等）
+  3. 自动跳转到 /game/[id]               →  游戏初始化，等待 AI 第一段叙事出现
+  4. 在输入框发送消息（如"选A"）          →  AI 推进人生，属性面板更新
+  5. 年龄到 65 或 Health 降到 10 以下    →  自动跳转终局报告
+
+  ---
+  常见问题
+
+  AI 不响应：检查 ANTHROPIC_API_KEY 是否填了真实密钥（不是占位值 test-api-key-for-development）
+
+  登录/注册报错：检查 Supabase URL 和 anon key 是否正确，以及数据库表是否已初始化
+
+  端口被占用：npm run dev -- -p 3001 换端口

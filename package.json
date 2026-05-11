@@ -1,0 +1,64 @@
+{
+  "name": "my-life-v4",
+  "version": "4.3.0",
+  "private": true,
+  "description": "My Life v4.3 - AI人生模拟游戏",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "type-check": "tsc --noEmit",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "supabase:gen-types": "npx supabase gen types typescript --project-id $(echo $NEXT_PUBLIC_SUPABASE_URL | cut -d'.' -f1 | cut -d'/' -f3) > database.types.ts",
+    "supabase:init": "bash init-database.sh",
+    "supabase:seed": "tsx scripts/seed-database.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.24.0",
+    "@stripe/stripe-js": "^3.1.0",
+    "@supabase/ssr": "^0.5.2",
+    "@supabase/supabase-js": "^2.45.0",
+    "@types/node": "22.10.6",
+    "@types/react": "19.0.7",
+    "@types/react-dom": "19.0.3",
+    "autoprefixer": "^10.4.20",
+    "clsx": "^2.1.1",
+    "docx": "^8.5.0",
+    "file-saver": "^2.0.5",
+    "lucide-react": "^0.475.0",
+    "next": "^14.2.25",
+    "postcss": "^8.5.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "recharts": "^2.15.0",
+    "stripe": "^17.6.0",
+    "tailwindcss": "^3.4.0",
+    "typescript": "^5.7.3",
+    "zustand": "^5.0.2"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@types/file-saver": "^2.0.7",
+    "@types/jest": "^30.0.0",
+    "dotenv": "^17.4.2",
+    "jest": "^30.3.0",
+    "jest-environment-jsdom": "^30.3.0",
+    "tsx": "^4.19.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "ai-game",
+    "life-simulation",
+    "claude-api",
+    "supabase",
+    "nextjs"
+  ],
+  "author": "My Life Team",
+  "license": "MIT"
+}

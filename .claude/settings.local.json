@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(npm test *)",
+      "Bash(timeout 10 npm run dev)",
+      "Bash(npm run *)",
+      "Bash(node *)",
+      "Bash(start *)",
+      "Bash(npx tsx *)",
+      "Bash(npx supabase *)",
+      "Bash(Read \"C:/Users/ADMINI~1/AppData/Local/Temp/claude/D--Mylife4/905ec32b-ad0a-495b-b51f-3a638d0ad8d1/tasks/biaz1xz8a.output\")",
+      "Bash(docker --version)",
+      "Bash(docker info *)",
+      "Bash(git init *)",
+      "Bash(git add *)"
+    ]
+  }
+}
