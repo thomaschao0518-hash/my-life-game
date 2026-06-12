@@ -75,6 +75,7 @@ NEXT_PUBLIC_BASE_URL=
 | `lib/game-db.ts` | Thin wrapper over `GameDB` for page-level use; `dbRowToGame` maps DB rows to `Game` interface |
 | `lib/auth.ts` | Server-side auth helpers (`getCurrentUser`, `signIn`, `signUp`, `resetPassword`) |
 | `lib/error-handler.ts` | `AppError` class + `handleApiError` — used by all API routes for consistent error responses |
+| `lib/rate-limiter.ts` | In-memory sliding-window rate limiter (Map-based); chat API enforces 20 req/60 s per user |
 
 ### Database Schema (Supabase + RLS)
 
@@ -92,6 +93,7 @@ All four tables are RLS-restricted to the owning user (`user_id`):
 | `/` | Landing / marketing page |
 | `/auth/login`, `/auth/register` | Supabase email/password auth |
 | `/auth/forgot-password` | Password reset email form |
+| `/auth/reset-password` | Password reset form — listens for Supabase `PASSWORD_RECOVERY` event via `onAuthStateChange`; shows "invalid link" state if the event never fires |
 | `/dashboard` | Game list for logged-in user |
 | `/create` | 7-step DNA profile creation wizard |
 | `/game/[id]` | Main game loop — AI chat + attribute panels |
@@ -120,7 +122,7 @@ Internal plan names (`free` / `basic` / `pro` / `unlimited`) are mapped from Str
 - **Six attributes** (0–100): Energy, Wealth, Health, Skill, Reputation, Happiness
 - **Four personality dimensions**: Risk, Discipline, Vision, Emotion
 - **Talents**: `generateTalents()` produces 2–3 talents; `result[0]` is always `revealed: true` (PRD: one talent visible at game start); others revealed in-game via `GameEngine.checkTalentCondition()`
-- **Subscription tiers**: free = 1 game, basic = 3, pro = 10, unlimited = 9999
+- **Subscription tiers**: free = 1 game, basic = 3, pro = 9999, unlimited = 9999
 
 ## Sharp Edges
 
@@ -135,3 +137,5 @@ Internal plan names (`free` / `basic` / `pro` / `unlimited`) are mapped from Str
 **`ClaudeClient.continueGame`** replaces only `{{gameId}}` in the system prompt template when continuing a game — the other player-specific placeholders (`{{playerName}}`, `{{birthYear}}`, etc.) are only substituted in `createNewGame` via `buildSystemPrompt`. This is intentional: conversation history carries the context forward.
 
 **Stripe checkout** must pass `plan.id` (Stripe price ID) to the checkout API, not `plan.productId`. The subscription page uses `plan.id` — do not change this to `productId`.
+
+**`lib/rate-limiter.ts` is in-memory (single-server only).** The sliding-window Map is process-local — concurrent Vercel function instances each have their own store, so effective limits are per-instance in production. To enforce limits across instances, swap the Map for Upstash Redis; the `checkRateLimit` call site in the chat route is unchanged.

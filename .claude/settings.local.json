@@ -13,7 +13,23 @@
       "Bash(docker --version)",
       "Bash(docker info *)",
       "Bash(git init *)",
-      "Bash(git add *)"
+      "Bash(git add *)",
+      "Bash(git rm *)",
+      "Bash(git commit -m ' *)",
+      "Bash(git remote *)",
+      "Bash(git branch *)",
+      "Bash(git push *)",
+      "Bash(git fetch *)",
+      "Bash(vercel *)",
+      "Bash(npm *)",
+      "Bash(claude *)",
+      "Bash(Test-Path C:\\\\Users\\\\Administer\\\\AppData\\\\Roaming\\\\npm\\\\claude *)",
+      "Read(//c/Users/Administer/AppData/Roaming/npm/**)",
+      "Read(//c/Users/Administer/AppData/Roaming/npm/node_modules/@anthropic-ai/**)",
+      "Bash(rm -f \"C:/Users/Administer/AppData/Roaming/npm/claude\")",
+      "Bash(rm -rf \"C:/Users/Administer/AppData/Roaming/npm/node_modules/@anthropic-ai/claude-code\")",
+      "Bash(curl -v --connect-timeout 10 \"https://downloads.claude.ai/claude-code-releases/latest\")",
+      "Bash(git *)"
     ]
   }
 }
